@@ -6,7 +6,7 @@ A modular monolithic **Unit Gawat Darurat (UGD)** hospital information system bu
 
 **Early prototype — fictional data only. Not approved for clinical use.** The initial archive contains a dashboard, patient list/create API, partial encounter services, schema and seed data, and draft integration adapters. Complete module pages, full CRUD, clinical workflow, guideline UI, verified WhatsApp delivery, and production security are outstanding. Do not deploy with actual patient data. MCP is disabled by default.
 
-## Quick Start
+## Quick Start (Node.js 22)
 
 ```bash
 cp .env.example .env
@@ -51,3 +51,10 @@ Modular monolith under `src/modules/` with clean separation between domain valid
 - `npm run db:migrate` — Apply SQLite migrations
 - `npm run db:seed` — Seed fictional hospital data
 - `npm run mcp:start` — Start the MCP stdio server
+
+### Verification of initial import
+
+- TypeScript and five original unit tests pass.
+- Initial migration generated and SQL schema validated against SQLite (18 tables).
+- Use Node.js 22 for the native SQLite package. Native binding and complete runtime/build verification remain outstanding in the import environment.
+- No live WhatsApp or external agent connection has been verified.
