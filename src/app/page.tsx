@@ -24,7 +24,7 @@ export default async function DashboardPage() {
       <header className="flex items-center justify-between border-b border-slate-200 pb-4">
         <div>
           <h1 className="text-2xl font-semibold text-navy-900">Emergency Department Dashboard</h1>
-          <p className="text-sm text-slate-600">Live operational overview backed by SQLite</p>
+          <p className="text-sm text-slate-600">Live operational overview backed by PostgreSQL</p>
         </div>
       </header>
 

@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
-import { db } from '../index';
+import { db, pool } from '../index';
 import {
   users,
   beds,
@@ -18,7 +18,7 @@ import {
 async function seed() {
   if (process.env.NODE_ENV === 'production') throw new Error('Demo seeding is disabled in production.');
   console.log('Seeding Central Hospital UGD fictional data...');
-  const pwHash = await bcrypt.hash('Hospital123!', 10);
+  const pwHash = await bcrypt.hash(process.env.DEMO_PASSWORD || 'Hospital123!', 12);
 
   const staff = [
     { id: 'u-admin', email: 'admin@centralhospital.local', fullName: 'Raka Pratama', role: 'SYSTEM_ADMIN' as const },
@@ -77,9 +77,9 @@ async function seed() {
       fullName: 'Ahmad Fauzi',
       dateOfBirth: '1978-04-12',
       gender: 'MALE' as const,
-      phone: '6281200000001',
+      phone: null,
       emergencyContactName: 'Nurlaila (Spouse)',
-      emergencyContactPhone: '6281200000002',
+      emergencyContactPhone: null,
       insuranceProvider: 'BPJS Kesehatan',
       insuranceNumber: '0001234567890',
       allergiesJson: JSON.stringify(['Penicillin']),
@@ -91,9 +91,9 @@ async function seed() {
       fullName: 'Clara Tanuwijaya',
       dateOfBirth: '1994-09-25',
       gender: 'FEMALE' as const,
-      phone: '6281200000003',
+      phone: null,
       emergencyContactName: 'Kevin Tanuwijaya (Brother)',
-      emergencyContactPhone: '6281200000004',
+      emergencyContactPhone: null,
       insuranceProvider: 'Private',
       insuranceNumber: 'PRV-884422',
       allergiesJson: JSON.stringify([]),
@@ -218,5 +218,5 @@ async function seed() {
 
 seed().catch((err) => {
   console.error(err);
-  process.exit(1);
-});
+  process.exitCode = 1;
+}).finally(() => pool.end());

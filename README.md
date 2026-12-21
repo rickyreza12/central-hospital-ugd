@@ -1,6 +1,6 @@
 # Central Hospital — Emergency Department (UGD) Management System
 
-A modular monolithic **Unit Gawat Darurat (UGD)** hospital information system built with **Next.js (App Router)**, **TypeScript**, **SQLite + Drizzle ORM**, **Tailwind CSS**, **Zod**, **WAHA (WhatsApp HTTP API)**, and **Model Context Protocol (MCP)**.
+A modular monolithic **Unit Gawat Darurat (UGD)** hospital information system built with **Next.js (App Router)**, **TypeScript**, **Neon PostgreSQL + Drizzle ORM**, **Tailwind CSS**, **Zod**, **WAHA (WhatsApp HTTP API)**, and **Model Context Protocol (MCP)**.
 
 ## Development status
 
@@ -10,6 +10,7 @@ A modular monolithic **Unit Gawat Darurat (UGD)** hospital information system bu
 
 ```bash
 cp .env.example .env
+# Set DATABASE_URL and DATABASE_URL_UNPOOLED to your Neon connections.
 npm install
 npm run db:generate
 npm run db:migrate
@@ -48,14 +49,12 @@ Modular monolith under `src/modules/` with clean separation between domain valid
 - `npm run lint` — ESLint check
 - `npm test` — Run Vitest automated tests
 - `npm run db:generate` — Generate Drizzle migrations
-- `npm run db:migrate` — Apply SQLite migrations
+- `npm run db:migrate` — Apply PostgreSQL migrations
 - `npm run db:seed` — Seed fictional hospital data
 - `npm run mcp:start` — Start the MCP stdio server
 
-### Verification of initial import
+### Database and deployment
 
-- TypeScript and five original unit tests pass.
-- Initial migration generated and SQL schema validated against SQLite (18 tables).
-- Use Node.js 22 as the recommended version. After rebuilding the native SQLite binding, database migration, repeatable demo seeding, linting, and the production build passed in the import environment.
-- Local HTTP smoke checks passed: health endpoint connected to the database, unauthenticated dashboard redirected to login, patient API returned 401, and sign-in page rendered. Full clinical workflow and browser-based sign-in tests remain outstanding.
-- No live WhatsApp or external agent connection has been verified.
+The application uses Neon PostgreSQL. Use a pooled connection for runtime and a direct connection for migrations. The PostgreSQL migrations live in `src/database/postgres-migrations`; the original SQLite migration files are retained for history and are not applied to Postgres.
+
+The hosted preview uses fictional data only. Do not enter real patient data. WAHA and MCP are not enabled in the hosted preview. The initial PostgreSQL schema and demo seed data are applied to the dedicated hospital development database; the hosted runtime role has read/write grants on the public schema, not database administration privileges.

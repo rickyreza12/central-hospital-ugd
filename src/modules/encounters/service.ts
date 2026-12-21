@@ -111,8 +111,8 @@ export async function recordTriageAssessment(params: {
   assertPermission(params.actorRole, 'triage:write');
   const id = crypto.randomUUID();
 
-  const [assessment] = db.transaction((tx) => {
-    const inserted = tx
+  const [assessment] = await db.transaction(async (tx) => {
+    const inserted = await tx
       .insert(triageAssessments)
       .values({
         id,
@@ -126,12 +126,12 @@ export async function recordTriageAssessment(params: {
         notes: params.notes,
         assessedAt: new Date(),
       })
-      .returning().all();
+      .returning();
 
-    tx
+    await tx
       .update(encounters)
       .set({ currentTriage: params.category, status: 'TRIAGED', updatedAt: new Date() })
-      .where(eq(encounters.id, params.encounterId)).run();
+      .where(eq(encounters.id, params.encounterId));
 
     return inserted;
   });

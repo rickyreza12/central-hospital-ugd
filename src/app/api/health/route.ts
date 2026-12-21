@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server';
-import { sqlite } from '@/database';
+import { pool } from '@/database';
 
+export const dynamic = 'force-dynamic';
 export async function GET() {
-  const row = sqlite.prepare('SELECT 1 AS ok').get() as { ok: number };
-  return NextResponse.json({ status: 'ok', db: row.ok === 1 ? 'connected' : 'error' });
+  try {
+    await pool.query('SELECT 1');
+    return NextResponse.json({ status: 'ok', db: 'connected' });
+  } catch {
+    return NextResponse.json({ status: 'unavailable', db: 'error' }, { status: 503 });
+  }
 }
