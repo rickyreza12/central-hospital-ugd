@@ -56,5 +56,6 @@ Modular monolith under `src/modules/` with clean separation between domain valid
 
 - TypeScript and five original unit tests pass.
 - Initial migration generated and SQL schema validated against SQLite (18 tables).
-- Use Node.js 22 for the native SQLite package. Native binding and complete runtime/build verification remain outstanding in the import environment.
+- Use Node.js 22 as the recommended version. After rebuilding the native SQLite binding, database migration, repeatable demo seeding, linting, and the production build passed in the import environment.
+- Local HTTP smoke checks passed: health endpoint connected to the database, unauthenticated dashboard redirected to login, patient API returned 401, and sign-in page rendered. Full clinical workflow and browser-based sign-in tests remain outstanding.
 - No live WhatsApp or external agent connection has been verified.
